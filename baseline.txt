@@ -1,0 +1,88 @@
+## Changes since the proposal
+- Question sharpened to: "Do 80% prediction intervals for median house value, from linear regression residuals and from quantile regression, cover 80% of held-out districts, and how wide are they?"
+- Dropped logistic regression and pseudo R-squared. Both are for a binary outcome; the target here is a continuous price. The baseline is now linear regression on log price, with 80% intervals taken from the 10th and 90th percentiles of out-of-fold residuals.
+- Added linear quantile regression at the 10th and 90th percentiles (scikit-learn QuantileRegressor) as the comparison method, instead of "logistic regression for specific quantiles".
+- Metric made concrete: empirical coverage on held-out districts (the proposal's "proportion that line up with the interval"), with standard error sqrt(c(1-c)/n), plus mean interval width in dollars with a bootstrap interval, repeated over 5 split seeds.
+- Added a check for the $500,001 cap on the target and a breakdown of coverage by price range, because a single overall number hides failures at the extremes.
+
+## Data
+- Kaggle "California Housing Prices" (camnugent), housing.csv, 1990 census.
+- N = 20,640 rows. Each row is a census block group (a "district"), not a single home, so the target is a district's median home value.
+- Output: median_house_value, modelled as log(median_house_value). Intervals are converted back to dollars.
+- Inputs: 9 raw columns (8 numeric plus ocean_proximity). These become 9 model inputs:
+  - longitude, latitude, housing_median_age, median_income
+  - log rooms per household, bedrooms per room, log population per household, log households
+  - ocean_proximity, one-hot encoded (5 levels)
+  That is 13 columns after encoding.
+- Rows dropped: none.
+  - total_bedrooms is missing in 207 rows. These are filled with the median inside the model pipeline, so the fill-in value is learned only from each training fold.
+  - 965 rows (4.7%) are top-coded at exactly $500,001. They are kept, and results are reported with and without them.
+
+## Split
+- Test set: 20% held out (4,128 districts) with train_test_split, random_state = 0. The other 16,512 rows are the training set.
+- Development on the seed-0 training set uses nested 5-fold CV (KFold, shuffle, random_state = 0):
+  - The outer folds measure coverage on validation data.
+  - Inside each outer training part, a second 5-fold CV produces the out-of-fold residuals that set the interval bounds.
+- The final comparison repeats the 80/20 split over seeds 0, 1, 2, 3, 4. For each seed, the method is fit on the 80% part and scored once on that seed's 20% test set.
+- The test sets are scored once, after the method is fixed. No choice was made after looking at test results.
+
+## Baseline
+- Method: ordinary least squares linear regression on log price (Modules 1 and 2).
+  1. Fit on log price.
+  2. Get out-of-fold predictions on the training set with 5-fold CV.
+  3. Take the 10th and 90th percentiles of the residuals (r_0.1, r_0.9).
+  4. Refit on the full training set. The interval for a new district is [exp(m + r_0.1), exp(m + r_0.9)], where m is the predicted log price.
+- Grid: none. Plain OLS has no tuning parameter, and the interval level (80%) and the number of folds (5) were fixed in advance. K-fold CV is used here to produce honest out-of-fold residuals and to measure validation coverage, not to choose a setting.
+- Resulting interval on seed 0: r_0.1 = -0.376 and r_0.9 = +0.391 in log units, so every interval runs from 0.69x to 1.48x the point prediction. The out-of-fold residual SD is 0.320.
+
+## Result
+Validation (nested 5-fold CV on the seed-0 training set, n = 16,512 pooled over outer folds):
+- Coverage 0.7995 +/- 0.0031 (SE).
+- Mean width $157.8k, 95% bootstrap CI [$156.4k, $159.2k].
+- Per fold, coverage ranged from 0.794 to 0.807.
+
+Held-out test sets (5 seeds, n = 4,128 each):
+- Coverage 0.802 on average. The SD across seeds is 0.004; the per-seed SE is about 0.006.
+- Mean width $156.6k. The SD across seeds is $0.8k, and each seed's bootstrap CI is about +/- $3k.
+
+How computed:
+- Coverage c = fraction of districts with lower <= true value <= upper. SE = sqrt(c(1-c)/n) (Section 4B).
+- Width = upper - lower in dollars. CI = percentile bootstrap of the mean width, 2,000 resamples of the districts, seeded (Section 4C).
+
+Comparison method, quantile regression (tau = 0.1, 0.9) on the test sets:
+- Coverage 0.798. The SD across seeds is 0.010; the per-seed SE is about 0.006.
+- Mean width $148.3k, about $8k narrower than the baseline. The gap is outside every seed's bootstrap CI.
+
+## Issues found
+- The target is capped at $500,001: 965 districts, versus a next-highest value of $500,000.
+  - For these districts the true value is "at least $500,001", so coverage there is ambiguous.
+  - As recorded, they are covered only 0.54 of the time.
+  - Only about 68% of their intervals reach $500,001 at the top.
+  - housing_median_age is also capped, at 52 (6.2% of rows).
+- Overall coverage hides large failures by price range. Baseline test coverage, pooled over seeds:
+
+  | True price         | Coverage | Main reason                                  |
+  |--------------------|----------|----------------------------------------------|
+  | < $100k            | 0.64     | about 36% fall below the interval            |
+  | $100k-200k         | 0.88     |                                              |
+  | $200k-300k         | 0.90     |                                              |
+  | $300k-400k         | 0.76     |                                              |
+  | $400k-500k         | 0.54     | about half fall above the interval           |
+  | Capped ($500,001)  | 0.54     |                                              |
+
+  The 80% average comes from over-covering the middle and under-covering both ends. The linear model on log price pulls predictions toward the middle. Quantile regression improves the cheapest bin (0.69) but not the expensive end.
+- The baseline's interval has a constant width on the log scale, so in dollars it is simply proportional to the predicted price. It cannot widen for districts that are harder to predict.
+- Quantile regression produced crossed quantiles (10th above 90th) in 0 to 2 test districts per seed. These are fixed by sorting.
+- No leakage found. Imputation and scaling are refit inside every fold, and the residual percentiles come only from out-of-fold predictions on training data.
+- Because rows are block groups, these are intervals for a district's median value, not for one home's price. Intervals for individual homes would be much wider.
+
+## Next steps
+- Seal fresh test seeds for the paper. The 5 test splits above are now spent, so final numbers should use new seeds (for example 10 to 14) or a single test set chosen in advance.
+- Handle the cap in one of three ways:
+  - drop capped districts and limit claims to under $500k;
+  - clip the upper bound and report "at least $500,001" for those districts;
+  - or try a censored model.
+  Report the effect of each choice on coverage.
+- Add a nonlinear comparison: kNN regression with k tuned by 5-fold CV (grid of k from 5 to 200) with residual intervals, and/or gradient boosting with quantile loss.
+- Try conformalized quantile regression to improve coverage within price ranges, and report coverage by predicted (not true) price, which is available at prediction time.
+- Report all methods in one table, with coverage +/- SE, mean width with a bootstrap CI, coverage by price range, and the spread across seeds.
