@@ -1,1 +1,11 @@
 /final_project.py
+/.tools/
+/results_quick/
+results_run.log
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

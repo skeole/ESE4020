@@ -1,0 +1,16 @@
+seed,model,params,correction
+10,LR + CV residuals,none,"r_lo=-0.374, r_hi=+0.389"
+10,GBM,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}",Q=+0.0284
+10,QRF,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}",Q=-0.0287
+11,LR + CV residuals,none,"r_lo=-0.374, r_hi=+0.390"
+11,GBM,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}",Q=+0.0265
+11,QRF,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}",Q=-0.0291
+12,LR + CV residuals,none,"r_lo=-0.376, r_hi=+0.388"
+12,GBM,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}",Q=+0.0271
+12,QRF,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}",Q=-0.0291
+13,LR + CV residuals,none,"r_lo=-0.375, r_hi=+0.387"
+13,GBM,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}",Q=+0.0282
+13,QRF,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}",Q=-0.0285
+14,LR + CV residuals,none,"r_lo=-0.376, r_hi=+0.386"
+14,GBM,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}",Q=+0.0267
+14,QRF,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}",Q=-0.0291

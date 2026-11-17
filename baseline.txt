@@ -1,3 +1,10 @@
+# Predicting Confidence Intervals for California Housing Prices
+
+## Group
+ - SpinSpen's Disciples
+ - Shaan
+ - Benjamin
+
 ## Changes since the proposal
 - Question sharpened to: "Do 80% prediction intervals for median house value, from linear regression residuals and from quantile regression, cover 80% of held-out districts, and how wide are they?"
 - Dropped logistic regression and pseudo R-squared. Both are for a binary outcome; the target here is a continuous price. The baseline is now linear regression on log price, with 80% intervals taken from the 10th and 90th percentiles of out-of-fold residuals.
@@ -86,3 +93,6 @@ Comparison method, quantile regression (tau = 0.1, 0.9) on the test sets:
 - Add a nonlinear comparison: kNN regression with k tuned by 5-fold CV (grid of k from 5 to 200) with residual intervals, and/or gradient boosting with quantile loss.
 - Try conformalized quantile regression to improve coverage within price ranges, and report coverage by predicted (not true) price, which is available at prediction time.
 - Report all methods in one table, with coverage +/- SE, mean width with a bootstrap CI, coverage by price range, and the spread across seeds.
+
+## Code
+ - https://github.com/skeole/ESE4020

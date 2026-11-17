@@ -1,0 +1,21 @@
+\begin{tabular}{llll}
+\toprule
+Seed & Model & CV-selected hyperparameters & Calibration \\
+\midrule
+10 & LR+res (baseline) & none & $r_{0.1}=$-0.374, $r_{0.9}=$+0.389 \\
+10 & GBM & learning\_rate: 0.1, max\_iter: 200, max\_leaf\_nodes: 31, min\_samples\_leaf: 100 & $\hat Q=$+0.0284 \\
+10 & QRF & n\_estimators: 200, min\_samples\_leaf: 5, max\_features: 0.6 & $\hat Q=$-0.0287 \\
+11 & LR+res (baseline) & none & $r_{0.1}=$-0.374, $r_{0.9}=$+0.390 \\
+11 & GBM & learning\_rate: 0.1, max\_iter: 200, max\_leaf\_nodes: 31, min\_samples\_leaf: 100 & $\hat Q=$+0.0265 \\
+11 & QRF & n\_estimators: 200, min\_samples\_leaf: 5, max\_features: 0.6 & $\hat Q=$-0.0291 \\
+12 & LR+res (baseline) & none & $r_{0.1}=$-0.376, $r_{0.9}=$+0.388 \\
+12 & GBM & learning\_rate: 0.1, max\_iter: 200, max\_leaf\_nodes: 31, min\_samples\_leaf: 100 & $\hat Q=$+0.0271 \\
+12 & QRF & n\_estimators: 200, min\_samples\_leaf: 5, max\_features: 0.6 & $\hat Q=$-0.0291 \\
+13 & LR+res (baseline) & none & $r_{0.1}=$-0.375, $r_{0.9}=$+0.387 \\
+13 & GBM & learning\_rate: 0.1, max\_iter: 200, max\_leaf\_nodes: 31, min\_samples\_leaf: 100 & $\hat Q=$+0.0282 \\
+13 & QRF & n\_estimators: 200, min\_samples\_leaf: 5, max\_features: 0.6 & $\hat Q=$-0.0285 \\
+14 & LR+res (baseline) & none & $r_{0.1}=$-0.376, $r_{0.9}=$+0.386 \\
+14 & GBM & learning\_rate: 0.1, max\_iter: 200, max\_leaf\_nodes: 31, min\_samples\_leaf: 100 & $\hat Q=$+0.0267 \\
+14 & QRF & n\_estimators: 200, min\_samples\_leaf: 5, max\_features: 0.6 & $\hat Q=$-0.0291 \\
+\bottomrule
+\end{tabular}

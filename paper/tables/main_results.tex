@@ -1,0 +1,14 @@
+\begin{tabular}{lcccccc}
+\toprule
+Method & Coverage & Uncapped & Mean width (\$k) & Interval score (\$k) & $\Delta$ IS vs.\ baseline (\$k) & Worst pred.\ quintile \\
+\midrule
+LR+res (baseline) & $0.798 \pm 0.002$ & 0.811 & $158.7 \pm 0.4$ & $250.1 \pm 2.2$ & --- & 0.739 \\
+Linear QR & $0.796 \pm 0.004$ & 0.810 & $149.4 \pm 0.1$ & $236.5 \pm 1.6$ & $-13.7 \pm 1.0$ (5/5) & 0.780 \\
+\addlinespace
+GBM QR & $0.740 \pm 0.003$ & 0.743 & $84.7 \pm 1.3$ & $144.8 \pm 2.1$ & $-105.3 \pm 3.7$ (5/5) & 0.727 \\
+GBM CQR & $0.807 \pm 0.004$ & 0.808 & $96.2 \pm 1.3$ & $143.7 \pm 2.0$ & $-106.5 \pm 3.5$ (5/5) & 0.796 \\
+\addlinespace
+QRF & $0.882 \pm 0.007$ & 0.882 & $119.1 \pm 0.9$ & $152.4 \pm 2.0$ & $-97.7 \pm 3.7$ (5/5) & 0.862 \\
+QRF CQR & $0.804 \pm 0.004$ & 0.835 & $107.5 \pm 0.8$ & $153.4 \pm 2.3$ & $-96.8 \pm 4.0$ (5/5) & 0.706 \\
+\bottomrule
+\end{tabular}
