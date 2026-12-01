@@ -1,0 +1,16 @@
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Random inner folds} & \multicolumn{3}{c}{Block-grouped inner folds} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Coverage & Width (\$k) & IS (\$k) & Coverage & Width (\$k) & IS (\$k) \\
+\midrule
+LR+res (baseline) & $0.753 \pm 0.047$ & 171.8 & 257.9 & $0.789 \pm 0.042$ & 191.8 & 262.6 \\
+Linear QR & $0.740 \pm 0.073$ & 159.4 & 251.8 & --- & --- & --- \\
+GBM QR & $0.570 \pm 0.042$ & 102.3 & 227.0 & $0.591 \pm 0.041$ & 105.5 & 223.1 \\
+GBM CQR, symmetric & $0.628 \pm 0.050$ & 114.3 & 218.3 & $0.798 \pm 0.069$ & 159.5 & 212.9 \\
+GBM CQR, asymmetric & $0.628 \pm 0.050$ & 114.3 & 218.4 & $0.786 \pm 0.060$ & 164.3 & 218.8 \\
+QRF & $0.747 \pm 0.065$ & 149.8 & 222.8 & $0.753 \pm 0.069$ & 152.5 & 223.5 \\
+QRF CQR, symmetric & $0.672 \pm 0.058$ & 138.1 & 229.4 & $0.768 \pm 0.071$ & 158.1 & 224.2 \\
+QRF CQR, asymmetric & $0.683 \pm 0.061$ & 144.0 & 231.0 & $0.767 \pm 0.071$ & 158.6 & 224.4 \\
+\bottomrule
+\end{tabular}

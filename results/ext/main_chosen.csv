@@ -1,0 +1,11 @@
+seed,model,params
+10,gbm,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}"
+10,qrf,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}"
+11,gbm,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}"
+11,qrf,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}"
+12,gbm,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}"
+12,qrf,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}"
+13,gbm,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}"
+13,qrf,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}"
+14,gbm,"{'learning_rate': 0.1, 'max_iter': 200, 'max_leaf_nodes': 31, 'min_samples_leaf': 100}"
+14,qrf,"{'n_estimators': 200, 'min_samples_leaf': 5, 'max_features': 0.6}"

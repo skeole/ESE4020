@@ -249,9 +249,17 @@ class TunedQuantileIntervals:
     def predict_interval(self, X, conformal):
         q = self.model_.predict_q(X)
         adj = self.qhat_ if conformal else 0.0
-        lo, hi = q[:, 0] - adj, q[:, 1] + adj
-        lo, hi = np.minimum(lo, hi), np.maximum(lo, hi)
-        return np.exp(lo), np.exp(hi)
+        # A negative correction can push the lower end above the upper end. The conformal set
+        # {y : max(lo - y, y - hi) <= Q} is then empty: it covers nothing and has length 0 (see `width`). The ends are
+        # deliberately NOT swapped. The draft swapped them, which turned these empty sets into spurious intervals
+        # around $500,001 and inflated QRF CQR's coverage of capped districts from 0 to about 0.19.
+        return np.exp(q[:, 0] - adj), np.exp(q[:, 1] + adj)
+
+
+def width(lo, hi):
+    """Length of [lo, hi]; an inverted (empty) interval has length 0. The interval score is computed from the ends as
+    given, which equals (2/alpha) x the sum of the two pinball losses whether or not the ends are in order."""
+    return np.maximum(hi - lo, 0.0)
 
 
 def grid(**axes):
@@ -287,18 +295,18 @@ def is_covered(y, lo, hi):
 
 def evaluate(y, lo, hi, boot_idx):
     covered = is_covered(y, lo, hi)
-    width = hi - lo
+    w = width(lo, hi)
     iscore = interval_score(y, lo, hi)
     capped = y >= CAP
     n, c = len(y), covered.mean()
-    w_boot = width[boot_idx].mean(axis=1)
+    w_boot = w[boot_idx].mean(axis=1)
     s_boot = iscore[boot_idx].mean(axis=1)
     return {
         "n": n, "coverage": c, "coverage_se": np.sqrt(c * (1 - c) / n),
         "cov_uncapped": covered[~capped].mean(), "cov_capped": covered[capped].mean(),
         "below": (y < lo).mean(), "above": (y > hi).mean(),
-        "mean_width": width.mean(), "width_ci_lo": np.quantile(w_boot, 0.025), "width_ci_hi": np.quantile(w_boot, 0.975),
-        "median_width": np.median(width),
+        "mean_width": w.mean(), "width_ci_lo": np.quantile(w_boot, 0.025), "width_ci_hi": np.quantile(w_boot, 0.975),
+        "median_width": np.median(w), "n_empty": int(np.sum(lo > hi)),
         "interval_score": iscore.mean(), "is_ci_lo": np.quantile(s_boot, 0.025), "is_ci_hi": np.quantile(s_boot, 0.975),
     }, iscore, covered
 
@@ -307,7 +315,7 @@ def bin_rows(y, lo, hi, true_bin, pred_bin):
     covered = is_covered(y, lo, hi)
     out = []
     for kind, labels in [("true price", true_bin), ("predicted price quintile", pred_bin)]:
-        df = pd.DataFrame({"bin": labels, "covered": covered, "width": hi - lo})
+        df = pd.DataFrame({"bin": labels, "covered": covered, "width": width(lo, hi)})
         g = df.groupby("bin", observed=False).agg(n=("covered", "size"), k=("covered", "sum"), width=("width", "mean"))
         for b, r in g.iterrows():
             out.append({"bin_type": kind, "bin": str(b), "n": int(r.n), "k": int(r.k), "mean_width": r.width})

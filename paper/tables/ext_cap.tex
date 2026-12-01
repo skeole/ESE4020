@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccc}
+\toprule
+Method & Coverage & Uncapped & Capped & Top pred.\ quintile & Width (b) (\$k) & Interval score (\$k) \\
+\midrule
+LR+res (baseline) & $0.798 \pm 0.002$ & 0.811 & 0.54 & 0.83 & 143.0 & 250.1 \\
+\addlinespace
+GBM CQR, symmetric (draft) & $0.807 \pm 0.004$ & 0.808 & 0.78 & 0.82 & 95.0 & 143.7 \\
+GBM CQR, asymmetric & $0.806 \pm 0.004$ & 0.808 & 0.79 & 0.82 & 95.1 & 143.7 \\
+GBM CQR, censoring-aware (c) & $0.807 \pm 0.004$ & 0.808 & 0.78 & 0.82 & 95.0 & 143.7 \\
+GBM CQR, asym.\ + censoring-aware & $0.806 \pm 0.004$ & 0.808 & 0.79 & 0.82 & 95.1 & 143.7 \\
+\addlinespace
+QRF, raw & $0.882 \pm 0.007$ & 0.882 & 0.89 & 0.91 & 119.1 & 152.4 \\
+QRF CQR, symmetric (draft) & $0.795 \pm 0.004$ & 0.835 & 0.00 & 0.66 & 107.2 & 155.5 \\
+QRF CQR, asymmetric & $0.803 \pm 0.003$ & 0.843 & 0.00 & 0.67 & 112.8 & 152.5 \\
+QRF CQR, censoring-aware (c) & $0.796 \pm 0.005$ & 0.802 & 0.68 & 0.80 & 101.0 & 150.9 \\
+QRF CQR, asym.\ + censoring-aware & $0.794 \pm 0.007$ & 0.799 & 0.69 & 0.81 & 98.5 & 150.9 \\
+\midrule
+\multicolumn{7}{l}{\emph{(a) capped districts dropped from training and test; claims limited to values below \$500{,}001}} \\
+LR+res (baseline) & $0.800 \pm 0.003$ & 0.800 & --- & 0.87 & 135.5 & 210.7 \\
+GBM CQR, symmetric & $0.809 \pm 0.005$ & 0.809 & --- & 0.80 & 90.4 & 134.8 \\
+GBM CQR, asymmetric & $0.809 \pm 0.005$ & 0.809 & --- & 0.80 & 91.0 & 134.7 \\
+QRF CQR, symmetric & $0.795 \pm 0.006$ & 0.795 & --- & 0.76 & 95.1 & 143.4 \\
+QRF CQR, asymmetric & $0.795 \pm 0.006$ & 0.795 & --- & 0.76 & 94.8 & 143.5 \\
+\bottomrule
+\end{tabular}

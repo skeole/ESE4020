@@ -9,3 +9,8 @@ paper/*.blg
 paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
+__pycache__/
+*.pyc
+results/cache/
+paper/*.synctex.gz
+.venv/
