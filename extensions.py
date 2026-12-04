@@ -610,6 +610,14 @@ def build_outputs(main):
             lines.append(f"{r.seed} & {r.model} & {p} & ${r.Q:+.4f}$ \\\\")
         tex_table(os.path.join(TAB, "ext_widegrid_chosen.tex"), r"Seed & Model & Selected (wide grid) & $\hat Q$",
                   "llll", lines)
+        wraw = pd.read_csv(wpath)
+        r = wraw[wraw.method == "QRF CQR asym"]
+        mac["WgQrfAsymCov"] = f"{r.coverage.mean():.3f}"
+        mac["WgQrfAsymCapped"] = f"{r.k_capped.sum() / r.n_capped.sum():.2f}"
+        r = wraw[wraw.method == "QRF CQR"]
+        mac["WgQrfCapped"] = f"{r.k_capped.sum() / r.n_capped.sum():.2f}"
+        q = wc[wc.model == "QRF"]
+        mac["WgQrfQhiMaxAbs"] = f"{q.Q_hi.abs().max():.4f}"
         for lab, key in (("GBM CQR", "WgGbm"), ("QRF CQR", "WgQrf")):
             mac[f"{key}Cov"] = f"{wg.loc[lab].coverage:.3f}"
             mac[f"{key}IS"] = k(wg.loc[lab].interval_score)
